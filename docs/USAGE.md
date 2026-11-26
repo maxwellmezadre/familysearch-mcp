@@ -10,8 +10,9 @@ bun run setup
 ```
 
 Compila o binário, instala em `~/.local/bin/familysearch`, registra o servidor
-MCP no escopo de usuário do Claude Code e copia a Skill. Se o Dia estiver
-instalado, o registro já leva `FAMILYSEARCH_IMPORT_BROWSER=dia`.
+MCP no escopo de usuário do Claude Code e copia a Skill. Se o Nook estiver
+instalado, o registro já leva `FAMILYSEARCH_IMPORT_BROWSER=nook` (senão, `dia` se
+o Dia estiver).
 
 ## 2. Entrar na conta
 

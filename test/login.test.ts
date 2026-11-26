@@ -137,7 +137,7 @@ describe("browserLogin", () => {
     expect(ctx.session.data).toBeNull();
   });
 
-  test("a browser that cannot start points to the Dia import", async () => {
+  test("a browser that cannot start points to the browser import", async () => {
     const { ctx, clock } = ctxFor();
     await expect(
       browserLogin(ctx, {}, {
@@ -145,7 +145,7 @@ describe("browserLogin", () => {
         sleep: clock.sleep,
         probeUser: async () => USER,
       }),
-    ).rejects.toThrow(/--from-browser dia/);
+    ).rejects.toThrow(/--from-browser nook/);
   });
 });
 

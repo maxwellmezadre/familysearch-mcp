@@ -24,14 +24,15 @@ export const BASE_URLS: Record<FsEnv, string> = {
 export const BROWSER_CHANNELS = ["chrome", "chromium", "msedge"] as const;
 export type BrowserChannel = (typeof BROWSER_CHANNELS)[number];
 
-/** Chromium-based browsers whose cookie store can be imported (macOS). */
-export const IMPORT_BROWSERS = ["dia", "arc", "chrome", "chromium", "brave", "edge"] as const;
+/** Browsers whose cookie store can be imported (macOS): Nook (WebKit) and Chromium-based ones. */
+export const IMPORT_BROWSERS = ["nook", "dia", "arc", "chrome", "chromium", "brave", "edge"] as const;
 export type ImportBrowser = (typeof IMPORT_BROWSERS)[number];
 
 export const SESSION_KEY_BYTES = 32;
 
 export const FsEnvSchema = Type.Union([Type.Literal("production"), Type.Literal("beta")]);
 export const ImportBrowserSchema = Type.Union([
+  Type.Literal("nook"),
   Type.Literal("dia"),
   Type.Literal("arc"),
   Type.Literal("chrome"),

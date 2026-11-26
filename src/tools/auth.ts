@@ -25,7 +25,7 @@ export const authStatus = defineTool({
   name: "auth_status",
   description:
     "Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou beta), de onde veio " +
-    "(Dia ou login no navegador), de quem é e há quanto tempo foi salva. Não usa a rede por padrão; " +
+    "(Nook, Dia ou login no navegador), de quem é e há quanto tempo foi salva. Não usa a rede por padrão; " +
     "com verify=true gasta 1 requisição para confirmar que o FamilySearch ainda aceita a sessão. " +
     "Comece por aqui quando outra tool reclamar de sessão. Nunca mostra o token.",
   readOnly: true,
@@ -46,7 +46,7 @@ export const authStatus = defineTool({
       return {
         ...base,
         loggedIn: false,
-        hint: "Nenhuma sessão salva. Rode `familysearch login` (importa a sessão do Dia ou abre o navegador).",
+        hint: "Nenhuma sessão salva. Rode `familysearch login` (importa a sessão do Nook ou do Dia, ou abre o navegador).",
       };
     }
 

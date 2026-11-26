@@ -49,13 +49,13 @@ Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou be
 
 ## `login`
 
-Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: dia); sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.
+Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: nook); sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.
 
 **Tipo:** escrita
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `from_browser` | `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` | — | Importa a sessão de um navegador já logado (só macOS, só produção) |
+| `from_browser` | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` | — | Importa a sessão de um navegador já logado (só macOS, só produção; Nook direto, os Chromium via Keychain) |
 | `fresh` | boolean | — | Apaga o perfil do navegador dedicado antes de abrir (login do zero) |
 | `timeout_seconds` | integer (≥ 60, ≤ 900) | — | Tempo máximo esperando o login na janela (default 300) |
 

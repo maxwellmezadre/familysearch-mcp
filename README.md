@@ -51,8 +51,9 @@ bun run setup
 
 `setup` compila o binário para `~/.local/bin/familysearch`, registra o servidor
 MCP `familysearch` no escopo de usuário do seu `~/.claude.json` e instala a
-Skill em `~/.claude/skills/familysearch-mcp/`. Se o Dia estiver instalado, o
-registro já leva `FAMILYSEARCH_IMPORT_BROWSER=dia`; outro navegador vai por
+Skill em `~/.claude/skills/familysearch-mcp/`. Se o Nook estiver instalado, o
+registro já leva `FAMILYSEARCH_IMPORT_BROWSER=nook` (senão, `dia` se o Dia
+estiver); outro navegador vai por
 `bun run setup --import-browser=chrome`. `--dry-run` mostra o que seria feito
 sem alterar nada.
 
@@ -82,13 +83,14 @@ A senha nunca passa por aqui. Na produção, o caminho normal é importar a sess
 do navegador em que você já usa o FamilySearch:
 
 ```sh
-familysearch login --from-browser dia   # dia, arc, chrome, chromium, brave ou edge (macOS)
+familysearch login --from-browser dia   # nook, dia, arc, chrome, chromium, brave ou edge (macOS)
 familysearch login                      # usa FAMILYSEARCH_IMPORT_BROWSER, ou abre o Chrome
 ```
 
-A importação lê o cookie `fssessionid` do banco de cookies do navegador, com a
-chave que ele guarda no Keychain (o macOS pede permissão uma vez), e confere o
-token com `GET /platform/users/current` antes de gravar. Sem navegador
+A importação lê o cookie `fssessionid` do navegador (no Nook, direto dos
+arquivos do WebKit; nos Chromium, do banco de cookies, com a chave que ele guarda
+no Keychain, e o macOS pede permissão uma vez) e confere o token com
+`GET /platform/users/current` antes de gravar. Sem navegador
 configurado, `familysearch login` abre uma janela do Chrome num perfil dedicado
 e espera você entrar.
 
@@ -168,7 +170,7 @@ Todas opcionais. A tabela completa está em
 | `FAMILYSEARCH_SESSION_KEY` | — | Chave AES em base64 de 32 bytes; sem ela, uma é gerada em `session.key` |
 | `FAMILYSEARCH_EXPORT_DIR` | `~/Downloads/familysearch-export` | O único diretório onde `export` escreve |
 | `FAMILYSEARCH_READ_ONLY` | `0` | Não registra as 14 tools que gravam algo (escritas, `login`, `sync`, `export`) |
-| `FAMILYSEARCH_IMPORT_BROWSER` | — | `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
+| `FAMILYSEARCH_IMPORT_BROWSER` | — | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
 | `FAMILYSEARCH_BROWSER_CHANNEL` | `chrome` | `chrome`, `chromium` ou `msedge`, para o login pela janela |
 | `FAMILYSEARCH_MIN_INTERVAL_MS` | `400` | Intervalo mínimo entre requisições |
 | `FAMILYSEARCH_JITTER_MS` | `200` | Variação aleatória somada ao intervalo |

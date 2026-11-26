@@ -116,7 +116,7 @@ export const doctor = defineTool({
         const session = ctx.session.load();
         state.session = session;
         if (session === null) {
-          throw new Error("Nenhuma sessão salva. Rode `familysearch login` (importa a sessão do Dia ou abre o navegador).");
+          throw new Error("Nenhuma sessão salva. Rode `familysearch login` (importa a sessão do Nook ou do Dia, ou abre o navegador).");
         }
         return `salva em ${new Date(session.savedAt).toISOString()} (${session.source})`;
       }))

@@ -15,7 +15,7 @@ diz o que fazer.
 | `FAMILYSEARCH_EXPORT_DIR` | `~/Downloads/familysearch-export` | Único diretório em que o `export` pode escrever |
 | `FAMILYSEARCH_READ_ONLY` | `0` | Não registra as 14 tools que gravam algo: as 11 escritas na árvore, `login`, `sync` e `export` |
 | `FAMILYSEARCH_AUTO_APPROVE` | `0` | Aprova toda escrita sem perguntar (ADR-0012). Desligado por padrão |
-| `FAMILYSEARCH_IMPORT_BROWSER` | — | `dia`, `arc`, `chrome`, `chromium`, `brave` ou `edge`. Na produção, o `login` importa a sessão daí, e um 401 dispara uma reimportação silenciosa |
+| `FAMILYSEARCH_IMPORT_BROWSER` | — | `nook`, `dia`, `arc`, `chrome`, `chromium`, `brave` ou `edge`. Na produção, o `login` importa a sessão daí, e um 401 dispara uma reimportação silenciosa |
 | `FAMILYSEARCH_BROWSER_CHANNEL` | `chrome` | `chrome`, `chromium` ou `msedge`, para o login pela janela |
 | `FAMILYSEARCH_MIN_INTERVAL_MS` | `400` | Intervalo mínimo entre duas requisições |
 | `FAMILYSEARCH_JITTER_MS` | `200` | Variação aleatória somada ao intervalo |

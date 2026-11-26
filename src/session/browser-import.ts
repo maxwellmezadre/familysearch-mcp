@@ -8,10 +8,11 @@ import { LoginError } from "../core/errors.js";
 import type { Logger } from "../core/logger.js";
 import { type FsUser, probeUser as realProbeUser } from "../familysearch/user.js";
 import type { SessionData, SessionStore } from "./store.js";
+import { nookUserAgent, readNookCookies } from "./webkit-cookies.js";
 
-// The normal way in: reuse the FamilySearch session of a Chromium-based browser
-// the user is ALREADY logged in with (Dia, Arc, Chrome, …). Chromium on macOS
-// encrypts cookie values with AES-128-CBC using a key derived from a
+// The normal way in: reuse the FamilySearch session of a browser the user is
+// ALREADY logged in with (Nook, Dia, Arc, Chrome, …). Nook is WebKit and keeps
+// its cookies unencrypted (see webkit-cookies.ts). Chromium on macOS encrypts cookie values with AES-128-CBC using a key derived from a
 // per-browser password kept in the Keychain ("<Browser> Safe Storage"); the
 // user grants access once through the macOS dialog. Only the `fssessionid`
 // value is kept, encrypted like any other session.
@@ -21,7 +22,9 @@ import type { SessionData, SessionStore } from "./store.js";
 // against the configured environment, and the other one only to explain a
 // mismatch.
 
-const LOCATIONS: Record<ImportBrowser, { label: string; dir: string; service: string }> = {
+type ChromiumBrowser = Exclude<ImportBrowser, "nook">;
+
+const LOCATIONS: Record<ChromiumBrowser, { label: string; dir: string; service: string }> = {
   dia: { label: "Dia", dir: "Dia/User Data", service: "Dia Safe Storage" },
   arc: { label: "Arc", dir: "Arc/User Data", service: "Arc Safe Storage" },
   chrome: { label: "Google Chrome", dir: "Google/Chrome", service: "Chrome Safe Storage" },
@@ -36,11 +39,12 @@ const TOKEN_COOKIE = "fssessionid";
 /** Used only when the browser's "Last Version" file is missing. */
 const FALLBACK_CHROMIUM_VERSION = "140.0.0.0";
 
-export const browserLabel = (browser: ImportBrowser): string => LOCATIONS[browser].label;
-export const keychainService = (browser: ImportBrowser): string => LOCATIONS[browser].service;
-export const cookieDbPath = (browser: ImportBrowser, home = homedir()): string =>
+export const browserLabel = (browser: ImportBrowser): string =>
+  browser === "nook" ? "Nook" : LOCATIONS[browser].label;
+export const keychainService = (browser: ChromiumBrowser): string => LOCATIONS[browser].service;
+export const cookieDbPath = (browser: ChromiumBrowser, home = homedir()): string =>
   join(home, APP_SUPPORT, LOCATIONS[browser].dir, "Default", "Cookies");
-export const lastVersionPath = (browser: ImportBrowser, home = homedir()): string =>
+export const lastVersionPath = (browser: ChromiumBrowser, home = homedir()): string =>
   join(home, APP_SUPPORT, LOCATIONS[browser].dir, "Last Version");
 
 /** Chromium/macOS: PBKDF2-SHA1(password, "saltysalt", 1003 iterations, 16 bytes). */
@@ -148,33 +152,48 @@ export type ImportDeps = {
   readKeychainPassword?: (service: string) => Promise<string>;
   dbPath?: string;
   lastVersionPath?: string;
+  /** Home directory holding Nook's cookie files (tests). */
+  home?: string;
   probeUser?: (baseUrl: string, token: string, userAgent: string) => Promise<FsUser | null>;
 };
 
 export async function readBrowserToken(
   browser: ImportBrowser,
   deps: ImportDeps = {},
+  nowSeconds?: number,
 ): Promise<{ token: string; userAgent: string }> {
   const label = browserLabel(browser);
   if ((deps.platform ?? process.platform) !== "darwin") {
     throw new LoginError(
-      "Importar a sessão do navegador só funciona no macOS (a chave fica no Keychain). Use `familysearch login`, que abre o Chrome.",
+      "Importar a sessão do navegador só funciona no macOS. Use `familysearch login`, que abre o Chrome.",
     );
   }
-  const password = await (deps.readKeychainPassword ?? readKeychainPassword)(
-    keychainService(browser),
-  );
-  const token = readTokenCookie(deps.dbPath ?? cookieDbPath(browser), deriveKey(password));
+  let token: string | null;
+  let userAgent: string;
+  if (browser === "nook") {
+    const cookies = readNookCookies(COOKIE_HOST, {
+      ...(deps.home ? { home: deps.home } : {}),
+      ...(nowSeconds === undefined ? {} : { nowSeconds }),
+    });
+    token = cookies.find((cookie) => cookie.name === TOKEN_COOKIE)?.value ?? null;
+    userAgent = nookUserAgent();
+  } else {
+    const password = await (deps.readKeychainPassword ?? readKeychainPassword)(
+      keychainService(browser),
+    );
+    token = readTokenCookie(deps.dbPath ?? cookieDbPath(browser), deriveKey(password));
+    const versionFile = deps.lastVersionPath ?? lastVersionPath(browser);
+    const chromiumVersion = existsSync(versionFile)
+      ? readFileSync(versionFile, "utf8").trim()
+      : FALLBACK_CHROMIUM_VERSION;
+    userAgent = userAgentFor(chromiumVersion);
+  }
   if (!token) {
     throw new LoginError(
       `O ${label} não está logado no FamilySearch (não há cookie ${TOKEN_COOKIE} de familysearch.org). Entre em https://www.familysearch.org no ${label} e tente de novo.`,
     );
   }
-  const versionFile = deps.lastVersionPath ?? lastVersionPath(browser);
-  const chromiumVersion = existsSync(versionFile)
-    ? readFileSync(versionFile, "utf8").trim()
-    : FALLBACK_CHROMIUM_VERSION;
-  return { token, userAgent: userAgentFor(chromiumVersion) };
+  return { token, userAgent };
 }
 
 export type LoginResult = {
@@ -199,8 +218,9 @@ export async function importFromBrowser(
 ): Promise<LoginResult> {
   const report = opts.report ?? ((message: string) => ctx.log.info(message));
   const label = browserLabel(opts.browser);
-  report(`Lendo a sessão do FamilySearch no ${label} (o macOS pode pedir acesso ao Keychain)…`);
-  const { token, userAgent } = await readBrowserToken(opts.browser, deps);
+  const keychain = opts.browser === "nook" ? "" : " (o macOS pode pedir acesso ao Keychain)";
+  report(`Lendo a sessão do FamilySearch no ${label}${keychain}…`);
+  const { token, userAgent } = await readBrowserToken(opts.browser, deps, ctx.now() / 1000);
 
   const probe = deps.probeUser ?? ((base, value, ua) => realProbeUser(base, value, ua));
   const user = await probe(ctx.config.baseUrl, token, userAgent);

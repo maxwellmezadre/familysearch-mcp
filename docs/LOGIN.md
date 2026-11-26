@@ -24,8 +24,8 @@ usa o FamilySearch:
 familysearch login --from-browser dia
 ```
 
-Com `FAMILYSEARCH_IMPORT_BROWSER=dia` (o instalador já registra assim quando o
-Dia está instalado), basta `familysearch login`. Sem navegador configurado, o
+Com `FAMILYSEARCH_IMPORT_BROWSER=nook` ou `=dia` (o instalador já registra o
+Nook quando ele está instalado, senão o Dia), basta `familysearch login`. Sem navegador configurado, o
 mesmo comando abre a janela do Chrome dedicado, descrita abaixo.
 
 ### Pela janela do Chrome dedicado
@@ -55,8 +55,14 @@ do dia a dia trocaria o cookie e desconectaria a produção.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-familysearch login --from-browser dia   # dia | arc | chrome | chromium | brave | edge
+familysearch login --from-browser dia   # nook | dia | arc | chrome | chromium | brave | edge
 ```
+
+No Nook (WebKit), os passos 1 e 2 não existem: ele grava os cookies sem
+criptografia em `~/Library/WebKit/com.gstudios.nook` e os de sessão em
+`~/Library/Application Support/com.gstudios.nook/SessionCookies`, sem Keychain.
+O `fssessionid` vem direto dali, e o User-Agent gravado é o do Safari instalado,
+que é como o Nook se apresenta. Nos navegadores Chromium:
 
 1. Lê a senha que o navegador guarda no Keychain ("Dia Safe Storage", "Chrome
    Safe Storage"...). O macOS pede a sua permissão uma vez.
