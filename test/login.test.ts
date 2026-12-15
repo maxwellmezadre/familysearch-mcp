@@ -145,7 +145,7 @@ describe("browserLogin", () => {
         sleep: clock.sleep,
         probeUser: async () => USER,
       }),
-    ).rejects.toThrow(/--from-browser nook/);
+    ).rejects.toThrow(/--from-browser chrome/);
   });
 });
 

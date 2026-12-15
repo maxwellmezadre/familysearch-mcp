@@ -44,7 +44,7 @@ Cada arquivo é `{ status, location, body }`: o corpo como veio, mais o status e
 ## Recapturar
 
 ```bash
-familysearch login --from-browser dia
+familysearch login --from-browser chrome
 bun run scripts/capture-fixtures.ts     # grava em task/captures/ (fora do git)
 bun run scripts/anonymize-fixture.ts    # grava em test/fixtures/
 bun test

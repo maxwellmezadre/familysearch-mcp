@@ -10,7 +10,7 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 - CLI `familysearch` e servidor MCP `familysearch-mcp` sobre um núcleo
   compartilhado, com 30 tools. Todo comando de tool aceita `--json`.
 - Sessão: importação do token `fssessionid` de um navegador Chromium já logado
-  no macOS (`dia`, `arc`, `chrome`, `chromium`, `brave`, `edge`), pelo Keychain,
+  no macOS (`chrome`, `chromium`, `edge`), pelo Keychain,
   e login interativo num perfil dedicado do Chrome, um por ambiente. A sessão é
   conferida em `users/current` antes de ser gravada e fica cifrada com
   AES-256-GCM, um arquivo por ambiente (`session.production.enc`,
@@ -81,7 +81,7 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
   de quem mantém o projeto em todo arquivo versionado.
 - `bun run verify`, `bun run docs:tools` (gera `docs/TOOLS.md`), `bun run setup`
   (instalador com `--prefix=`, `--skip-build`, `--dry-run` e
-  `--import-browser=`, que registra `dia` quando o Dia está instalado), CI,
+  `--import-browser=`, que registra `chrome` quando o Chrome está instalado), CI,
   release com binários e publish no npm, e um teste ao vivo de leitura que só
   roda com `FAMILYSEARCH_LIVE=1`.
 - README, SKILL, guias em `docs/` e as ADRs 0001 a 0012.

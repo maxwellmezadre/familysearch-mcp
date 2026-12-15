@@ -32,7 +32,7 @@ function session(overrides: Partial<SessionData> = {}): SessionData {
     token: TOKEN,
     userAgent: "Mozilla/5.0 (Macintosh) Chrome/140",
     user: { id: "cis.user.AAAA-0000", displayName: "Fulano", personId: "AAAA-AAA" },
-    source: "dia",
+    source: "chrome",
     savedAt: 1_757_000_000_000,
     ...overrides,
   };

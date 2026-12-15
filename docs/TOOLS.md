@@ -6,7 +6,7 @@ O servidor expõe **30 tools**. Com `FAMILYSEARCH_READ_ONLY=1` as 14 que escreve
 
 | Tool | Tipo | O que faz |
 | --- | --- | --- |
-| [`auth_status`](#authstatus) | leitura | Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou beta), de onde veio (Dia ou login no… |
+| [`auth_status`](#authstatus) | leitura | Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou beta), de onde veio (Chrome ou login… |
 | [`login`](#login) | escrita | Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, importa a sessão … |
 | [`doctor`](#doctor) | leitura | Diagnóstico camada a camada: configuração, arquivo de sessão, token (ambiente certo), API (users/current), lei… |
 | [`sync`](#sync) | escrita | Preenche o cache local com a sua linhagem (ancestrais e cônjuges até 8 gerações) e, para cada pessoa, a famíli… |
@@ -39,7 +39,7 @@ O servidor expõe **30 tools**. Com `FAMILYSEARCH_READ_ONLY=1` as 14 que escreve
 
 ## `auth_status`
 
-Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou beta), de onde veio (Dia ou login no navegador), de quem é e há quanto tempo foi salva. Não usa a rede por padrão; com verify=true gasta 1 requisição para confirmar que o FamilySearch ainda aceita a sessão. Comece por aqui quando outra tool reclamar de sessão. Nunca mostra o token.
+Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou beta), de onde veio (Chrome ou login no navegador), de quem é e há quanto tempo foi salva. Não usa a rede por padrão; com verify=true gasta 1 requisição para confirmar que o FamilySearch ainda aceita a sessão. Comece por aqui quando outra tool reclamar de sessão. Nunca mostra o token.
 
 **Tipo:** leitura
 
@@ -49,13 +49,13 @@ Diz se há uma sessão do FamilySearch salva, em qual ambiente (produção ou be
 
 ## `login`
 
-Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: nook); sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.
+Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: chrome); sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.
 
 **Tipo:** escrita
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `from_browser` | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` | — | Importa a sessão de um navegador já logado (só macOS, só produção; Nook direto, os Chromium via Keychain) |
+| `from_browser` | `chrome` \| `chromium` \| `edge` | — | Importa a sessão de um navegador já logado (só macOS, só produção) |
 | `fresh` | boolean | — | Apaga o perfil do navegador dedicado antes de abrir (login do zero) |
 | `timeout_seconds` | integer (≥ 60, ≤ 900) | — | Tempo máximo esperando o login na janela (default 300) |
 

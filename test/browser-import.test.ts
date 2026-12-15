@@ -20,7 +20,7 @@ const root = mkdtempSync(join(tmpdir(), "fs-import-"));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 const PASSWORD = "keychain-password";
-const TOKEN = "p0-token-from-dia-browser";
+const TOKEN = "p0-token-from-chrome-browser";
 
 function encryptValue(value: string): Buffer {
   const cipher = createCipheriv("aes-128-cbc", deriveKey(PASSWORD), Buffer.alloc(16, 0x20));
@@ -74,11 +74,11 @@ function ctxFor(env: FsEnv) {
 }
 
 describe("browser locations", () => {
-  test("dia lives under Dia/User Data with its own Keychain entry", () => {
-    expect(cookieDbPath("dia", "/h")).toBe(
-      "/h/Library/Application Support/Dia/User Data/Default/Cookies",
+  test("chrome lives under Google/Chrome with its own Keychain entry", () => {
+    expect(cookieDbPath("chrome", "/h")).toBe(
+      "/h/Library/Application Support/Google/Chrome/Default/Cookies",
     );
-    expect(keychainService("dia")).toBe("Dia Safe Storage");
+    expect(keychainService("chrome")).toBe("Chrome Safe Storage");
   });
 });
 
@@ -89,19 +89,19 @@ describe("readBrowserToken", () => {
       { host: ".familysearch.org", name: "fssessionid", value: TOKEN },
       { host: ".example.com", name: "fssessionid", value: "not-this-one" },
     ]);
-    const result = await readBrowserToken("dia", deps(db));
+    const result = await readBrowserToken("chrome", deps(db));
     expect(result.token).toBe(TOKEN);
     expect(result.userAgent).toContain("Chrome/140.0.0.0");
   });
 
   test("no fssessionid means the browser is not logged in", async () => {
     const db = cookieDb([{ host: ".familysearch.org", name: "reese84", value: "x" }]);
-    await expect(readBrowserToken("dia", deps(db))).rejects.toThrow(/Dia.*familysearch\.org/);
+    await expect(readBrowserToken("chrome", deps(db))).rejects.toThrow(/Google Chrome.*familysearch\.org/);
   });
 
   test("outside macOS it explains the limitation", async () => {
     const db = cookieDb([]);
-    await expect(readBrowserToken("dia", { ...deps(db), platform: "linux" })).rejects.toThrow(
+    await expect(readBrowserToken("chrome", { ...deps(db), platform: "linux" })).rejects.toThrow(
       LoginError,
     );
   });
@@ -111,23 +111,23 @@ describe("importFromBrowser", () => {
   test("saves the session with environment, user and source", async () => {
     const ctx = ctxFor("production");
     const db = cookieDb([{ host: ".familysearch.org", name: "fssessionid", value: TOKEN }]);
-    const result = await importFromBrowser(ctx, { browser: "dia" }, {
+    const result = await importFromBrowser(ctx, { browser: "chrome" }, {
       ...deps(db),
       probeUser: probeFor("production"),
     });
     expect(result.env).toBe("production");
-    expect(result.source).toBe("dia");
+    expect(result.source).toBe("chrome");
     expect(result.user.personId).toBe("AAAA-AAA");
     expect(ctx.session.data?.token).toBe(TOKEN);
     expect(ctx.session.data?.env).toBe("production");
-    expect(ctx.session.data?.source).toBe("dia");
+    expect(ctx.session.data?.source).toBe("chrome");
   });
 
   test("a token that only works on beta is refused, naming beta", async () => {
     const ctx = ctxFor("production");
     const db = cookieDb([{ host: ".familysearch.org", name: "fssessionid", value: TOKEN }]);
     await expect(
-      importFromBrowser(ctx, { browser: "dia" }, { ...deps(db), probeUser: probeFor("beta") }),
+      importFromBrowser(ctx, { browser: "chrome" }, { ...deps(db), probeUser: probeFor("beta") }),
     ).rejects.toThrow(/logado no beta/);
     expect(ctx.session.data).toBeNull();
   });
@@ -136,7 +136,7 @@ describe("importFromBrowser", () => {
     const ctx = ctxFor("production");
     const db = cookieDb([{ host: ".familysearch.org", name: "fssessionid", value: TOKEN }]);
     await expect(
-      importFromBrowser(ctx, { browser: "dia" }, { ...deps(db), probeUser: probeFor(null) }),
+      importFromBrowser(ctx, { browser: "chrome" }, { ...deps(db), probeUser: probeFor(null) }),
     ).rejects.toThrow(/expirou|entre de novo/i);
   });
 });

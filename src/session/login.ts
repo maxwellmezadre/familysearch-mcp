@@ -55,7 +55,7 @@ const REPORT_EVERY_MS = 30_000;
 export const PLAYWRIGHT_HINT =
   "O `login` abre o Google Chrome pelo playwright-core. Instale o Google Chrome, ou rode " +
   "`bunx playwright install chromium` e use FAMILYSEARCH_BROWSER_CHANNEL=chromium. Na produção, " +
-  "`familysearch login --from-browser nook` (ou `dia`) importa a sessão do navegador sem abrir janela nenhuma.";
+  "`familysearch login --from-browser chrome` importa a sessão do Chrome sem abrir janela nenhuma.";
 
 export function launchOptions(channel: BrowserChannel): Record<string, unknown> {
   return {

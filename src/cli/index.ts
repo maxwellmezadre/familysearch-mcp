@@ -48,7 +48,7 @@ export async function runCli(argv: string[], version: string): Promise<void> {
 
   command("login")
     .description("Importa a sessão do navegador (produção) ou abre o Chrome para entrar")
-    .option("--from-browser <browser>", "nook, dia, arc, chrome, chromium, brave ou edge (macOS, só produção)")
+    .option("--from-browser <browser>", "chrome, chromium ou edge (macOS, só produção)")
     .option("--fresh", "apaga o perfil do navegador dedicado antes de abrir")
     .option("--timeout <minutes>", "minutos esperando o login na janela (default 5)")
     .action((options) =>

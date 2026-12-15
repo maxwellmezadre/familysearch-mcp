@@ -43,7 +43,7 @@ describe("auth_status", () => {
   test("with a session it reports env, source, user and age, never the token", async () => {
     const { ctx, fetch } = ctxWith();
     const status = await run(ctx, "auth_status");
-    expect(status).toMatchObject({ loggedIn: true, env: "production", source: "dia", ageMinutes: 30 });
+    expect(status).toMatchObject({ loggedIn: true, env: "production", source: "chrome", ageMinutes: 30 });
     expect((status.user as { personId: string }).personId).toBe("AAAA-AAA");
     expect(JSON.stringify(status)).not.toContain(TEST_TOKEN);
     expect(fetch.calls).toHaveLength(0);
@@ -74,6 +74,6 @@ describe("auth_status", () => {
 describe("login", () => {
   test("refuses a browser import on beta and explains the shared cookie", async () => {
     const { ctx } = ctxWith({ env: { FAMILYSEARCH_ENV: "beta" } });
-    await expect(run(ctx, "login", { from_browser: "dia" })).rejects.toThrow(/cookie/);
+    await expect(run(ctx, "login", { from_browser: "chrome" })).rejects.toThrow(/cookie/);
   });
 });

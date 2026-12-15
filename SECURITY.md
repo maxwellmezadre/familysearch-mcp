@@ -84,7 +84,7 @@ rm ~/.config/familysearch-mcp/session.beta.enc
 
 Isso apaga a cópia local. O token é o próprio cookie de sessão do navegador de
 onde ele veio, então, para encerrá-lo do lado do FamilySearch, saia da conta
-nesse navegador (no Dia, ou na janela do perfil dedicado). Sem isso, ele vale
+nesse navegador (no Chrome, ou na janela do perfil dedicado). Sem isso, ele vale
 até o FamilySearch expirar a sessão.
 
 ## Reportando

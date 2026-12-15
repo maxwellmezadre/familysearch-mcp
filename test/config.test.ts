@@ -77,9 +77,8 @@ describe("environments", () => {
 });
 
 describe("loadConfig validation", () => {
-  test("nook and dia are import browsers, case-insensitive", () => {
-    expect(loadConfig({ ...base, FAMILYSEARCH_IMPORT_BROWSER: "Nook" }).importBrowser).toBe("nook");
-    expect(loadConfig({ ...base, FAMILYSEARCH_IMPORT_BROWSER: "Dia" }).importBrowser).toBe("dia");
+  test("chrome is an import browser, case-insensitive", () => {
+    expect(loadConfig({ ...base, FAMILYSEARCH_IMPORT_BROWSER: "Chrome" }).importBrowser).toBe("chrome");
   });
 
   test("accepts every documented boolean spelling", () => {

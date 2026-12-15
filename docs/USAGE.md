@@ -10,9 +10,8 @@ bun run setup
 ```
 
 Compila o binário, instala em `~/.local/bin/familysearch`, registra o servidor
-MCP no escopo de usuário do Claude Code e copia a Skill. Se o Nook estiver
-instalado, o registro já leva `FAMILYSEARCH_IMPORT_BROWSER=nook` (senão, `dia` se
-o Dia estiver).
+MCP no escopo de usuário do Claude Code e copia a Skill. Se o Chrome estiver
+instalado, o registro já leva `FAMILYSEARCH_IMPORT_BROWSER=chrome`.
 
 ## 2. Entrar na conta
 
@@ -20,10 +19,10 @@ Abra o FamilySearch no navegador em que você já usa o site e confira que está
 logado. Depois:
 
 ```sh
-familysearch login --from-browser dia
+familysearch login --from-browser chrome
 ```
 
-O macOS pede acesso ao Keychain ("Dia Safe Storage") na primeira vez. Clique em
+O macOS pede acesso ao Keychain ("Chrome Safe Storage") na primeira vez. Clique em
 "Permitir". Sem navegador logado, `familysearch login` abre uma janela do Chrome
 para você entrar. Quando terminar:
 
@@ -35,7 +34,7 @@ familysearch status --verify
 env: production
 sessionFile: /Users/você/.config/familysearch-mcp/session.production.enc
 loggedIn: true
-source: dia
+source: chrome
 user: {"id":"XXXXXXXX","displayName":"Giulia Rossi","personId":"KWCB-AAA"}
 savedAt: 2026-10-27T12:00:00.000Z
 ageMinutes: 0

@@ -124,7 +124,7 @@ describe("authentication", () => {
 
   test("401 with a failed reauth is an AuthError with the login hint and the reason", async () => {
     const { http, fetch } = setup([response({ status: 401 })], {
-      reauth: async () => "O Dia está logado no beta, não no production.",
+      reauth: async () => "O Google Chrome está logado no beta, não no production.",
     });
     const error = await http.send(get()).catch((caught: Error) => caught);
     expect(error).toBeInstanceOf(AuthError);
@@ -138,17 +138,17 @@ describe("authentication", () => {
     let attempts = 0;
     const reauth = async () => {
       attempts += 1;
-      if (attempts === 1) return "O Dia não está logado no FamilySearch.";
-      session.save(sessionFixture({ token: "p0-token-after-user-fixed-dia" }));
+      if (attempts === 1) return "O Google Chrome não está logado no FamilySearch.";
+      session.save(sessionFixture({ token: "p0-token-after-user-fixed-chrome" }));
       return null;
     };
     const { http, fetch } = setup([response({ status: 401 }), jsonResponse({})], { session, reauth });
     await expect(http.send(get())).rejects.toThrow(AuthError);
-    // The user logs in on Dia and asks again: no 401 needed to trigger the re-import.
+    // The user logs in on Chrome and asks again: no 401 needed to trigger the re-import.
     expect((await http.send(get())).status).toBe(200);
     expect(attempts).toBe(2);
     expect(fetch.calls).toHaveLength(2);
-    expect(fetch.calls[1]!.init.headers.authorization).toBe("Bearer p0-token-after-user-fixed-dia");
+    expect(fetch.calls[1]!.init.headers.authorization).toBe("Bearer p0-token-after-user-fixed-chrome");
   });
 
   test("a dead token is not retried by later calls until the session changes", async () => {
@@ -218,7 +218,7 @@ describe("createContext wiring", () => {
     const { createContext } = await import("../src/context.js");
     const { loadConfig } = await import("../src/config.js");
     const fetch = scriptedFetch([response({ status: 401 })]);
-    const beta = createContext(loadConfig({ FAMILYSEARCH_ENV: "beta", FAMILYSEARCH_IMPORT_BROWSER: "dia" }), {
+    const beta = createContext(loadConfig({ FAMILYSEARCH_ENV: "beta", FAMILYSEARCH_IMPORT_BROWSER: "chrome" }), {
       fetch,
       session: memorySession(sessionFixture({ env: "beta" })),
       log: silentLogger(),

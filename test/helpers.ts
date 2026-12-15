@@ -112,7 +112,7 @@ export function sessionFixture(overrides: Partial<SessionData> = {}): SessionDat
     token: TEST_TOKEN,
     userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/140.0.0.0 Safari/537.36",
     user: { id: "cis.user.AAAA-0000", displayName: "Fulano", personId: "AAAA-AAA" },
-    source: "dia",
+    source: "chrome",
     savedAt: 1_757_000_000_000,
     ...overrides,
   };

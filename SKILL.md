@@ -78,7 +78,7 @@ parâmetros em `TOOLS.md`, ao lado deste arquivo.
 | Tool | CLI | Para quê |
 | --- | --- | --- |
 | `auth_status` | `familysearch status [--verify]` | Tem sessão? De quem, em qual ambiente? |
-| `login` | `familysearch login [--from-browser dia]` | Obter ou renovar a sessão |
+| `login` | `familysearch login [--from-browser chrome]` | Obter ou renovar a sessão |
 | `doctor` | `familysearch doctor` | Qual camada quebrou |
 | `sync` | `familysearch sync [--full]` | Baixar a linhagem para o cache (em blocos) |
 | `search_persons` | `familysearch search --given --surname …` | Achar alguém na árvore |

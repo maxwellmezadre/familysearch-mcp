@@ -21,11 +21,11 @@ Na produção, o caminho normal é importar a sessão do navegador em que você 
 usa o FamilySearch:
 
 ```sh
-familysearch login --from-browser dia
+familysearch login --from-browser chrome
 ```
 
-Com `FAMILYSEARCH_IMPORT_BROWSER=nook` ou `=dia` (o instalador já registra o
-Nook quando ele está instalado, senão o Dia), basta `familysearch login`. Sem navegador configurado, o
+Com `FAMILYSEARCH_IMPORT_BROWSER=chrome` (o instalador já registra assim quando o
+Chrome está instalado), basta `familysearch login`. Sem navegador configurado, o
 mesmo comando abre a janela do Chrome dedicado, descrita abaixo.
 
 ### Pela janela do Chrome dedicado
@@ -55,23 +55,17 @@ do dia a dia trocaria o cookie e desconectaria a produção.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-familysearch login --from-browser dia   # nook | dia | arc | chrome | chromium | brave | edge
+familysearch login --from-browser chrome   # chrome | chromium | edge
 ```
 
-No Nook (WebKit), os passos 1 e 2 não existem: ele grava os cookies sem
-criptografia em `~/Library/WebKit/com.gstudios.nook` e os de sessão em
-`~/Library/Application Support/com.gstudios.nook/SessionCookies`, sem Keychain.
-O `fssessionid` vem direto dali, e o User-Agent gravado é o do Safari instalado,
-que é como o Nook se apresenta. Nos navegadores Chromium:
-
-1. Lê a senha que o navegador guarda no Keychain ("Dia Safe Storage", "Chrome
-   Safe Storage"...). O macOS pede a sua permissão uma vez.
+1. Lê a senha que o navegador guarda no Keychain ("Chrome Safe Storage",
+   "Microsoft Edge Safe Storage"...). O macOS pede a sua permissão uma vez.
 2. Copia o banco de cookies do navegador para uma pasta temporária (o navegador
    o mantém travado), lê o `fssessionid` de `familysearch.org` e o decifra
    (formato `v10` do Chromium no macOS).
 3. Confere o token em `users/current` no ambiente configurado. Se ele não valer
-   ali, confere no outro ambiente só para explicar: "o Dia está logado no beta,
-   não no production".
+   ali, confere no outro ambiente só para explicar: "o Google Chrome está
+   logado no beta, não no production".
 4. Grava o token, um User-Agent com a versão do navegador e o usuário, cifrados.
 
 Nada é automatizado no navegador e nenhuma senha de conta é lida. A sessão
@@ -118,4 +112,4 @@ rm ~/.config/familysearch-mcp/session.production.enc
 ```
 
 Isso apaga a cópia local. Para encerrar o token do lado do FamilySearch, saia da
-conta no navegador de onde ele veio (o Dia, ou a janela do perfil dedicado).
+conta no navegador de onde ele veio (o Chrome do dia a dia, ou a janela do perfil dedicado).

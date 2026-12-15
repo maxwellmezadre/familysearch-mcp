@@ -19,7 +19,7 @@ escrita atômica (`.tmp` + rename). Uma chave para os dois, de
 na redação de toda linha de log. Cache e perfil do navegador também são
 separados por ambiente.
 
-A produção vem do navegador do dia a dia (o instalador registra o Dia quando
+A produção vem do navegador do dia a dia (o instalador registra o Chrome quando
 ele está instalado). O beta entra sempre pelo perfil dedicado do Chrome
 (`browser-profile-beta/`), e `--from-browser` é recusado no beta: entrar no
 beta pelo navegador do dia a dia trocaria o cookie e desconectaria a produção.

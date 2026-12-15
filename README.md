@@ -51,10 +51,9 @@ bun run setup
 
 `setup` compila o binário para `~/.local/bin/familysearch`, registra o servidor
 MCP `familysearch` no escopo de usuário do seu `~/.claude.json` e instala a
-Skill em `~/.claude/skills/familysearch-mcp/`. Se o Nook estiver instalado, o
-registro já leva `FAMILYSEARCH_IMPORT_BROWSER=nook` (senão, `dia` se o Dia
-estiver); outro navegador vai por
-`bun run setup --import-browser=chrome`. `--dry-run` mostra o que seria feito
+Skill em `~/.claude/skills/familysearch-mcp/`. Se o Chrome estiver instalado, o
+registro já leva `FAMILYSEARCH_IMPORT_BROWSER=chrome`; outro navegador vai por
+`bun run setup --import-browser=edge`. `--dry-run` mostra o que seria feito
 sem alterar nada.
 
 ### npm
@@ -83,14 +82,13 @@ A senha nunca passa por aqui. Na produção, o caminho normal é importar a sess
 do navegador em que você já usa o FamilySearch:
 
 ```sh
-familysearch login --from-browser dia   # nook, dia, arc, chrome, chromium, brave ou edge (macOS)
-familysearch login                      # usa FAMILYSEARCH_IMPORT_BROWSER, ou abre o Chrome
+familysearch login --from-browser chrome   # chrome, chromium ou edge (macOS)
+familysearch login                         # usa FAMILYSEARCH_IMPORT_BROWSER, ou abre o Chrome
 ```
 
-A importação lê o cookie `fssessionid` do navegador (no Nook, direto dos
-arquivos do WebKit; nos Chromium, do banco de cookies, com a chave que ele guarda
-no Keychain, e o macOS pede permissão uma vez) e confere o token com
-`GET /platform/users/current` antes de gravar. Sem navegador
+A importação lê o cookie `fssessionid` do banco de cookies do navegador, com a
+chave que ele guarda no Keychain (o macOS pede permissão uma vez), e confere o
+token com `GET /platform/users/current` antes de gravar. Sem navegador
 configurado, `familysearch login` abre uma janela do Chrome num perfil dedicado
 e espera você entrar.
 
@@ -134,7 +132,7 @@ perguntar nem escrever. Referência completa em [`docs/CLI.md`](docs/CLI.md).
 O `setup` já registra o servidor. Manualmente:
 
 ```sh
-claude mcp add -s user familysearch --env FAMILYSEARCH_IMPORT_BROWSER=dia -- /Users/você/.local/bin/familysearch mcp
+claude mcp add -s user familysearch --env FAMILYSEARCH_IMPORT_BROWSER=chrome -- /Users/você/.local/bin/familysearch mcp
 ```
 
 Ou, à mão, em `~/.claude.json`:
@@ -146,7 +144,7 @@ Ou, à mão, em `~/.claude.json`:
       "type": "stdio",
       "command": "/Users/você/.local/bin/familysearch",
       "args": ["mcp"],
-      "env": { "FAMILYSEARCH_IMPORT_BROWSER": "dia" }
+      "env": { "FAMILYSEARCH_IMPORT_BROWSER": "chrome" }
     }
   }
 }
@@ -170,7 +168,7 @@ Todas opcionais. A tabela completa está em
 | `FAMILYSEARCH_SESSION_KEY` | — | Chave AES em base64 de 32 bytes; sem ela, uma é gerada em `session.key` |
 | `FAMILYSEARCH_EXPORT_DIR` | `~/Downloads/familysearch-export` | O único diretório onde `export` escreve |
 | `FAMILYSEARCH_READ_ONLY` | `0` | Não registra as 14 tools que gravam algo (escritas, `login`, `sync`, `export`) |
-| `FAMILYSEARCH_IMPORT_BROWSER` | — | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
+| `FAMILYSEARCH_IMPORT_BROWSER` | — | `chrome` \| `chromium` \| `edge` |
 | `FAMILYSEARCH_BROWSER_CHANNEL` | `chrome` | `chrome`, `chromium` ou `msedge`, para o login pela janela |
 | `FAMILYSEARCH_MIN_INTERVAL_MS` | `400` | Intervalo mínimo entre requisições |
 | `FAMILYSEARCH_JITTER_MS` | `200` | Variação aleatória somada ao intervalo |
@@ -285,7 +283,7 @@ API não expõe: [`docs/DATA-MODEL.md`](docs/DATA-MODEL.md).
 | --- | --- |
 | `Nenhuma sessão do FamilySearch salva` | `familysearch login` |
 | `A sessão do FamilySearch expirou ou foi rejeitada` | Abra o FamilySearch no navegador e rode `familysearch login` de novo. Com `FAMILYSEARCH_IMPORT_BROWSER`, o servidor reimporta sozinho uma vez |
-| `O Dia está logado no beta, não no production` | O navegador guarda um cookie só para os dois ambientes. Entre em `www.familysearch.org` no navegador, ou use `FAMILYSEARCH_ENV=beta` |
+| `O Google Chrome está logado no beta, não no production` | O navegador guarda um cookie só para os dois ambientes. Entre em `www.familysearch.org` no navegador, ou use `FAMILYSEARCH_ENV=beta` |
 | `Não consegui ler a chave "... Safe Storage" do Keychain` | Clique em "Permitir" na janela do macOS e tente de novo |
 | Escrita volta com `status: "refused"` e `o cliente MCP não suporta perguntas ao usuário` | O cliente não tem elicitation. Use o Claude Code numa sessão interativa, ou o CLI no macOS |
 | Escrita volta `refused` com `cancelado pelo usuário` sem você ter visto pergunta | A sessão não tem interface (`claude -p`, SSH). Rode numa sessão interativa, na frente do Mac |

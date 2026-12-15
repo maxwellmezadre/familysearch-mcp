@@ -6,7 +6,7 @@ import { DEFAULT_LOGIN_TIMEOUT_MS, browserLogin } from "../session/login.js";
 import { defineTool } from "./define.js";
 
 // Login as an MCP tool as well as a CLI command. Production normally comes
-// from the browser the user already uses (Nook or Dia); beta always goes through the
+// from the browser the user already uses (Chrome); beta always goes through the
 // dedicated Chrome profile, because both environments share one cookie and
 // the everyday browser stays on production.
 
@@ -14,14 +14,14 @@ export const login = defineTool({
   name: "login",
   description:
     "Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, " +
-    "importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: nook); " +
+    "importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: chrome); " +
     "sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). " +
     "No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.",
   readOnly: false,
   input: Type.Object({
     from_browser: Type.Optional({
       ...ImportBrowserSchema,
-      description: "Importa a sessão de um navegador já logado (só macOS, só produção; Nook direto, os Chromium via Keychain)",
+      description: "Importa a sessão de um navegador já logado (só macOS, só produção)",
     }),
     fresh: Type.Optional(
       Type.Boolean({ description: "Apaga o perfil do navegador dedicado antes de abrir (login do zero)" }),

@@ -88,7 +88,7 @@ limpe o que criou.
 ## 7. Recapture as fixtures
 
 ```sh
-familysearch login --from-browser dia
+familysearch login --from-browser chrome
 bun run scripts/capture-fixtures.ts       # grava em task/captures/ (fora do git)
 bun run scripts/anonymize-fixture.ts      # gera test/fixtures/ para o repo público
 bun test

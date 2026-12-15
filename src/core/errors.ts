@@ -3,7 +3,7 @@
 // tools, CLI) branch on the *kind* of failure without parsing text.
 
 export const LOGIN_HINT =
-  "Rode `familysearch login` (importa a sessão do Nook ou do Dia) ou abra o FamilySearch no navegador e tente de novo.";
+  "Rode `familysearch login` (importa a sessão do Chrome) ou abra o FamilySearch no navegador e tente de novo.";
 
 /** No session, or FamilySearch rejected it. Fix: `familysearch login`. */
 export class AuthError extends Error {
