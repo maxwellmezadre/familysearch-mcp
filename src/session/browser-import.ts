@@ -25,12 +25,13 @@ const LOCATIONS: Record<ImportBrowser, { label: string; dir: string; service: st
   chrome: { label: "Google Chrome", dir: "Google/Chrome", service: "Chrome Safe Storage" },
   chromium: { label: "Chromium", dir: "Chromium", service: "Chromium Safe Storage" },
   edge: { label: "Microsoft Edge", dir: "Microsoft Edge", service: "Microsoft Edge Safe Storage" },
+  ardia: { label: "Ardia", dir: "com.ardia.browser/Chromium", service: "Ardia Safe Storage" },
 };
 
 const APP_SUPPORT = "Library/Application Support";
 const COOKIE_HOST = "familysearch.org";
 const TOKEN_COOKIE = "fssessionid";
-/** Used only when the browser's "Last Version" file is missing. */
+/** Used only when the browser does not record its version. */
 const FALLBACK_CHROMIUM_VERSION = "140.0.0.0";
 
 export const browserLabel = (browser: ImportBrowser): string => LOCATIONS[browser].label;
@@ -72,6 +73,19 @@ export function decryptCookieValue(encrypted: Buffer, key: Buffer, hostKey: stri
     plain = plain.subarray(32);
   }
   return plain.toString("utf8");
+}
+
+/** "Last Version", or the profile's Preferences in a browser that does not write that file (Ardia). */
+export function chromiumVersion(versionFile: string): string {
+  if (existsSync(versionFile)) return readFileSync(versionFile, "utf8").trim();
+  try {
+    const prefs = JSON.parse(readFileSync(join(versionFile, "..", "Default", "Preferences"), "utf8")) as {
+      extensions?: { last_chrome_version?: string };
+    };
+    return prefs.extensions?.last_chrome_version ?? FALLBACK_CHROMIUM_VERSION;
+  } catch {
+    return FALLBACK_CHROMIUM_VERSION;
+  }
 }
 
 /** Chrome ≥ 101 sends a reduced UA: only the major version is real. */
@@ -163,10 +177,7 @@ export async function readBrowserToken(
   );
   const token = readTokenCookie(deps.dbPath ?? cookieDbPath(browser), deriveKey(password));
   const versionFile = deps.lastVersionPath ?? lastVersionPath(browser);
-  const chromiumVersion = existsSync(versionFile)
-    ? readFileSync(versionFile, "utf8").trim()
-    : FALLBACK_CHROMIUM_VERSION;
-  const userAgent = userAgentFor(chromiumVersion);
+  const userAgent = userAgentFor(chromiumVersion(versionFile));
   if (!token) {
     throw new LoginError(
       `O ${label} não está logado no FamilySearch (não há cookie ${TOKEN_COOKIE} de familysearch.org). Entre em https://www.familysearch.org no ${label} e tente de novo.`,

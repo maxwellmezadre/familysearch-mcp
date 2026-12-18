@@ -14,14 +14,14 @@ export const login = defineTool({
   name: "login",
   description:
     "Entra no FamilySearch e guarda a sessão cifrada (a senha nunca passa por aqui). Na produção, " +
-    "importa a sessão do navegador já logado (from_browser, ou FAMILYSEARCH_IMPORT_BROWSER, ex.: chrome); " +
-    "sem navegador configurado, abre uma janela do Chrome e espera o login (até 15 minutos). " +
+    "importa a sessão do navegador já logado (from_browser, FAMILYSEARCH_IMPORT_BROWSER ou o padrão do macOS); " +
+    "sem navegador de onde importar, abre uma janela do Chrome e espera o login (até 15 minutos). " +
     "No beta, sempre abre a janela. Prefira o comando `familysearch login` quando o cliente MCP tiver timeout curto.",
   readOnly: false,
   input: Type.Object({
     from_browser: Type.Optional({
       ...ImportBrowserSchema,
-      description: "Importa a sessão de um navegador já logado (só macOS, só produção)",
+      description: "Importa a sessão de um navegador já logado (só macOS, só produção); sem isto, usa o navegador padrão do macOS, se suportado",
     }),
     fresh: Type.Optional(
       Type.Boolean({ description: "Apaga o perfil do navegador dedicado antes de abrir (login do zero)" }),

@@ -24,14 +24,15 @@ usa o FamilySearch:
 familysearch login --from-browser chrome
 ```
 
-Com `FAMILYSEARCH_IMPORT_BROWSER=chrome` (o instalador já registra assim quando o
-Chrome está instalado), basta `familysearch login`. Sem navegador configurado, o
-mesmo comando abre a janela do Chrome dedicado, descrita abaixo.
+Se o navegador padrão do macOS é o Chrome, o Chromium, o Edge ou o Ardia, basta
+`familysearch login`: ele importa de lá. Se não for, o mesmo comando abre a janela
+do Chrome dedicado, descrita abaixo. `FAMILYSEARCH_IMPORT_BROWSER` fixa um
+navegador, e `FAMILYSEARCH_IMPORT_BROWSER=none` usa sempre a janela.
 
 ### Pela janela do Chrome dedicado
 
 ```sh
-familysearch login                       # produção sem navegador configurado
+familysearch login                       # produção sem navegador de onde importar
 FAMILYSEARCH_ENV=beta familysearch login # o beta entra sempre por aqui
 ```
 
@@ -55,7 +56,7 @@ do dia a dia trocaria o cookie e desconectaria a produção.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-familysearch login --from-browser chrome   # chrome | chromium | edge
+familysearch login --from-browser chrome   # chrome | chromium | edge | ardia
 ```
 
 1. Lê a senha que o navegador guarda no Keychain ("Chrome Safe Storage",
@@ -94,7 +95,7 @@ FamilySearch recusa clientes que não se parecem com um navegador.
 | Evento | O que acontece |
 | --- | --- |
 | Outro processo faz login | A sessão é relida do disco a cada requisição: o servidor MCP usa a nova sem reiniciar |
-| 401 na produção, com `FAMILYSEARCH_IMPORT_BROWSER` | Reimporta do navegador uma vez, em silêncio, e repete a leitura. Uma escrita só é repetida nesse caso, porque o 401 prova que nada foi aplicado |
+| 401 na produção, com navegador de onde importar | Reimporta do navegador uma vez, em silêncio, e repete a leitura. Uma escrita só é repetida nesse caso, porque o 401 prova que nada foi aplicado |
 | 401 sem reimportação possível | Erro acionável: abra o FamilySearch no navegador e rode `familysearch login`. O token recusado nunca é reenviado |
 | Sessão de um ambiente com `FAMILYSEARCH_ENV` do outro | O `doctor` acusa na camada `token` |
 
@@ -102,7 +103,7 @@ O token é um cookie de sessão: vale enquanto o FamilySearch mantiver a sessão
 aberta. Pelo que a documentação da API e outros projetos descrevem, isso é
 cerca de uma hora sem uso e um dia no máximo, e não há como renovar sem as
 credenciais de uma aplicação registrada. Manter o FamilySearch
-aberto no navegador e deixar `FAMILYSEARCH_IMPORT_BROWSER` configurado faz a
+aberto no navegador de onde a sessão é importada faz a
 reimportação resolver a maioria das expirações sem você perceber.
 
 ## Revogando

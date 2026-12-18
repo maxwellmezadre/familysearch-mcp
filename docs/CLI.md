@@ -11,7 +11,7 @@ escrever.
 | Comando | O que faz |
 | --- | --- |
 | `familysearch status [--verify]` | A sessão salva. `--verify` gasta 1 requisição para confirmar |
-| `familysearch login [--from-browser <nav>] [--fresh] [--timeout <min>]` | Importa a sessão de um navegador (`chrome`, `chromium`, `edge`; macOS, só produção) ou abre o Chrome dedicado. `--fresh` apaga o perfil antes; `--timeout` em minutos (padrão 5, de 1 a 15) |
+| `familysearch login [--from-browser <nav>] [--fresh] [--timeout <min>]` | Importa a sessão de um navegador (`chrome`, `chromium`, `edge`, `ardia`; macOS, só produção) ou abre o Chrome dedicado. `--fresh` apaga o perfil antes; `--timeout` em minutos (padrão 5, de 1 a 15) |
 | `familysearch doctor` | Diagnóstico camada a camada, até 3 requisições |
 
 ## Cache

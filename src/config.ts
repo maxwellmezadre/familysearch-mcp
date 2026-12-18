@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { type Static, Type } from "@sinclair/typebox";
@@ -25,8 +26,16 @@ export const BROWSER_CHANNELS = ["chrome", "chromium", "msedge"] as const;
 export type BrowserChannel = (typeof BROWSER_CHANNELS)[number];
 
 /** Chromium-based browsers whose cookie store can be imported (macOS). */
-export const IMPORT_BROWSERS = ["chrome", "chromium", "edge"] as const;
+export const IMPORT_BROWSERS = ["chrome", "chromium", "edge", "ardia"] as const;
 export type ImportBrowser = (typeof IMPORT_BROWSERS)[number];
+
+/** Bundle ids as LaunchServices stores them (lowercase). */
+const BUNDLE_IDS: Record<string, ImportBrowser> = {
+  "com.google.chrome": "chrome",
+  "org.chromium.chromium": "chromium",
+  "com.microsoft.edgemac": "edge",
+  "com.ardia.browser": "ardia",
+};
 
 export const SESSION_KEY_BYTES = 32;
 
@@ -35,6 +44,7 @@ export const ImportBrowserSchema = Type.Union([
   Type.Literal("chrome"),
   Type.Literal("chromium"),
   Type.Literal("edge"),
+  Type.Literal("ardia"),
 ]);
 
 export const ConfigSchema = Type.Object({
@@ -134,6 +144,29 @@ function readEnum<T extends string>(
   return fallback;
 }
 
+/** The macOS default browser, when its session can be imported. */
+function systemBrowser(home: string | undefined): ImportBrowser | undefined {
+  if (!home || process.platform !== "darwin") return undefined;
+  const plist = join(home, "Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist");
+  try {
+    const { LSHandlers } = JSON.parse(
+      execFileSync("plutil", ["-convert", "json", "-o", "-", plist], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }),
+    ) as { LSHandlers: Array<{ LSHandlerURLScheme?: string; LSHandlerRoleAll?: string }> };
+    const id = LSHandlers.find((handler) => handler.LSHandlerURLScheme === "https")?.LSHandlerRoleAll;
+    return id ? BUNDLE_IDS[id.toLowerCase()] : undefined;
+  } catch {
+    return undefined; // No record means Safari, which cannot be imported.
+  }
+}
+
+/** The variable wins; `none` keeps the login window; unset follows the system default browser. */
+function readImportBrowser(problems: string[], env: Env): ImportBrowser | undefined {
+  const raw = readOptional(env, "FAMILYSEARCH_IMPORT_BROWSER");
+  if (raw === undefined) return systemBrowser(env.HOME);
+  const choice = readEnum(problems, env, "FAMILYSEARCH_IMPORT_BROWSER", [...IMPORT_BROWSERS, "none"] as const, undefined);
+  return choice === "none" ? undefined : choice;
+}
+
 function readSessionKey(problems: string[], env: Env): string | undefined {
   const raw = readOptional(env, "FAMILYSEARCH_SESSION_KEY");
   if (raw === undefined) return undefined;
@@ -183,7 +216,7 @@ export function loadConfig(env: Env = process.env): Config {
       BROWSER_CHANNELS,
       "chrome",
     ) as BrowserChannel,
-    importBrowser: readEnum(problems, env, "FAMILYSEARCH_IMPORT_BROWSER", IMPORT_BROWSERS, undefined),
+    importBrowser: readImportBrowser(problems, env),
     minIntervalMs: readInt(problems, env, "FAMILYSEARCH_MIN_INTERVAL_MS", 400, 0),
     jitterMs: readInt(problems, env, "FAMILYSEARCH_JITTER_MS", 200, 0),
     httpTimeoutMs: readInt(problems, env, "FAMILYSEARCH_HTTP_TIMEOUT_MS", 30_000, 1000),

@@ -10,8 +10,8 @@ bun run setup
 ```
 
 Compila o binário, instala em `~/.local/bin/familysearch`, registra o servidor
-MCP no escopo de usuário do Claude Code e copia a Skill. Se o Chrome estiver
-instalado, o registro já leva `FAMILYSEARCH_IMPORT_BROWSER=chrome`.
+MCP no escopo de usuário do Claude Code e copia a Skill. A sessão
+vem do navegador padrão do macOS.
 
 ## 2. Entrar na conta
 
